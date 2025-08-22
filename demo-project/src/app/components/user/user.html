@@ -1,0 +1,114 @@
+<div class="container">
+    <div class="card-container">
+        <div class="card-left">
+            <div class="table-container">
+                <mat-toolbar color="primary"><b>Danh sách người dùng</b></mat-toolbar>
+
+                <table mat-table [dataSource]="userList" class="mat-elevation-z8">
+
+                    <ng-container matColumnDef="Họ">
+                        <th mat-header-cell *matHeaderCellDef> Họ </th>
+                        <td mat-cell *matCellDef="let user"> {{user.firstName}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="Tên">
+                        <th mat-header-cell *matHeaderCellDef> Tên </th>
+                        <td mat-cell *matCellDef="let user"> {{user.lastName}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="Số điện thoại">
+                        <th mat-header-cell *matHeaderCellDef> Số điện thoại </th>
+                        <td mat-cell *matCellDef="let user" style="text-align: center;"> {{user.phoneNumber}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="Email">
+                        <th mat-header-cell *matHeaderCellDef> Email </th>
+                        <td mat-cell *matCellDef="let user"> {{user.email}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="ZipCode">
+                        <th mat-header-cell *matHeaderCellDef> ZipCode </th>
+                        <td mat-cell *matCellDef="let user" style="text-align: center;"> {{user.zipCode}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="Chức năng">
+                        <th mat-header-cell *matHeaderCellDef> Chức năng </th>
+                        <td mat-cell *matCellDef="let user" style="text-align: center;">
+                            <button mat-raised-button (click)="getRecord(user)">Sửa</button>
+                            <button mat-raised-button (click)="deleteRecord(user)"
+                                style="margin-left: 8px; color: red;">Xóa</button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                </table>
+            </div>
+        </div>
+        <div class="card-right">
+            <mat-toolbar *ngIf="isUpdate" color="primary"><b>Sửa thông tin</b></mat-toolbar>
+            <mat-toolbar *ngIf="!isUpdate" color="primary"><b>Thêm mới</b></mat-toolbar>
+            <form #formValue="ngForm">
+                <div class="mat-form-row">
+                    <div class="mat-form-col">
+                        <mat-form-field appearance="outline" class="mat-form-field">
+                            <mat-label>Họ</mat-label>
+                            <input matInput placeholder="Nhập họ của bạn" [(ngModel)]="user.firstName" maxlength="50"
+                                required name="Ho" #firstNameModel="ngModel"> 
+                            <mat-error *ngIf="firstNameModel.invalid && firstNameModel.touched">
+                                <span *ngIf="firstNameModel.errors?.['required']">Cần nhập Họ</span>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="mat-form-col">
+                        <mat-form-field appearance="outline" class="mat-form-field">
+                            <mat-label>Tên</mat-label>
+                            <input matInput placeholder="Nhập tên của bạn" [(ngModel)]="user.lastName" maxlength="50"
+                                required name="Ten" #lastNameModel="ngModel">
+                            <mat-error *ngIf="lastNameModel.invalid && lastNameModel.touched">
+                                <span *ngIf="lastNameModel.errors?.['required']">Cần nhập Tên</span>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="mat-form-row">
+                    <div class="mat-form-col">
+                        <mat-form-field appearance="outline" class="mat-form-field">
+                            <mat-label>Số điện thoại</mat-label>
+                            <input matInput placeholder="Nhập số điện thoại của bạn" [(ngModel)]="user.phoneNumber"
+                                name="phone">
+
+                        </mat-form-field>
+                    </div>
+                    <div class="mat-form-col">
+                        <mat-form-field appearance="outline" class="mat-form-field">
+                            <mat-label>Email</mat-label>
+                            <input matInput name="email" [(ngModel)]="user.email" required email #emailModel="ngModel"
+                                placeholder="Nhập Email của bạn" />
+
+                            <mat-error *ngIf="emailModel.invalid && emailModel.touched">
+                                <span *ngIf="emailModel.errors?.['required']">Cần nhập Email</span>
+                                <span *ngIf="emailModel.errors?.['email']">Email không hợp lệ</span>
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="mat-form-row">
+                    <div class="mat-form-col">
+                        <mat-form-field appearance="outline" class="mat-form-field">
+                            <mat-label>ZipCode</mat-label>
+                            <input matInput placeholder="Nhập ZipCode của bạn" [(ngModel)]="user.zipCode"
+                                name="zipcode">
+                        </mat-form-field>
+                    </div>
+                    <div class="mat-form-col" style="display: flex; justify-content: flex-end;">
+                        <button mat-raised-button (click)="resetText()">Reset</button>
+                        <button mat-raised-button (click)="saveData()" style="margin-left: 8px;"
+                            [disabled]="formValue.invalid">Lưu</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

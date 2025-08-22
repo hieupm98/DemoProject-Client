@@ -1,0 +1,66 @@
+th {
+  text-align: center;
+}
+
+.table-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+table {
+  width: 100%;
+  min-width: 600px; // ensures table doesn't collapse too much
+}
+
+::ng-deep .mat-header-cell,
+::ng-deep .mat-cell {
+  text-align: center;
+  white-space: nowrap; // prevents text from wrapping awkwardly
+  padding: 8px 16px;
+}
+
+.card-container {
+  display: flex;
+  width: 100%;
+}
+
+.card-left {
+  overflow-x: auto;
+  border-radius: 15px 15px 15px 15px;
+  border: 2px solid black;
+  width: 60%;
+  margin: 10px;
+  padding: 10px;
+}
+
+.card-right {
+  overflow-x: auto;
+  border-radius: 15px 15px 15px 15px;
+  border: 2px solid black;
+  width: 40%;
+  margin: 10px;
+  padding: 10px;
+}
+
+.mat-toolbar {
+  border-radius: 15px 15px 15px 15px;
+  background-color: orange;
+}
+
+.mat-form-row {
+  display: flex;
+}
+
+.mat-form-col {
+  width: 50%;
+  padding: 10px;
+}
+
+.mat-form-field {
+  width: 100%;
+}
